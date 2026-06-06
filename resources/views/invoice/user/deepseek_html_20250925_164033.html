@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فرم ثبت اطلاعات همکاران</title>
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --text-color: #333;
+            --bg-color: #fff;
+            --border-color: #ddd;
+            --shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .dark-mode {
+            --text-color: #f0f0f0;
+            --bg-color: #1a1a1a;
+            --border-color: #444;
+            --shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: all 0.3s ease;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        h1 {
+            font-size: 24px;
+        }
+
+        .theme-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+
+        .theme-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary-color);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab.active {
+            border-bottom: 3px solid var(--primary-color);
+            font-weight: bold;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .section-header {
+            background-color: #f5f5f5;
+            padding: 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .dark-mode .section-header {
+            background-color: #2a2a2a;
+        }
+
+        .section-content {
+            padding: 15px;
+            display: none;
+        }
+
+        .section.expanded .section-content {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .checkbox-item input {
+            margin-left: 5px;
+        }
+
+        .map-container {
+            height: 300px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            margin-bottom: 15px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .work-hours {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .day-checkbox {
+            display: flex;
+            align-items: center;
+        }
+
+        .time-inputs {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 4px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 1000;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab {
+                text-align: center;
+            }
+            
+            .work-hours {
+                flex-direction: column;
+            }
+            
+            .time-inputs {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>سیستم ثبت اطلاعات همکاران</h1>
+            <div class="theme-toggle">
+                <label class="theme-switch">
+                    <input type="checkbox" id="theme-toggle">
+                    <span class="slider"></span>
+                </label>
+                <span>حالت تاریک</span>
+            </div>
+        </header>
+
+        <div class="tabs">
+            <div class="tab active" data-tab="employee">ورود همکار</div>
+            <div class="tab" data-tab="wall">دیوار</div>
+        </div>
+
+        <!-- بخش ورود همکار -->
+        <div id="employee-tab" class="tab-content active">
+            <form id="employee-form">
+                <!-- بخش مشخصات -->
+                <div class="section" id="personal-info">
+                    <div class="section-header">
+                        <span>مشخصات</span>
+                        <span class="toggle-icon">+</span>
+                    </div>
+                    <div class="section-content">
+                        <div class="form-group">
+                            <label for="fullname">اسم و فامیل</label>
+                            <input type="text" id="fullname" name="fullname" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="brand">نام برند</label>
+                            <input type="text" id="brand" name="brand">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">ایمیل</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بخش حوزه فعالیت -->
+                <div class="section" id="activity-area">
+                    <div class="section-header">
+                        <span>حوزه فعالیت</span>
+                        <span class="toggle-icon">+</span>
+                    </div>
+                    <div class="section-content">
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="cabinet" name="activity" value="کابینت سازی">
+                                <label for="cabinet">کابینت سازی</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="wood-door" name="activity" value="درب چوبی">
+                                <label for="wood-door">درب چوبی</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="engineer" name="activity" value="مهندس / پیمانکار">
+                                <label for="engineer">مهندس / پیمانکار</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="store" name="activity" value="فروشگاه">
+                                <label for="store">فروشگاه</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="services" name="activity" value="خدمات">
+                                <label for="services">خدمات</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="related-industries" name="activity" value="صنایع وابسته">
+                                <label for="related-industries">صنایع وابسته</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بخش بایوگرافی -->
+                <div class="section" id="biography">
+                    <div class="section-header">
+                        <span>بایوگرافی</span>
+                        <span class="toggle-icon">+</span>
+                    </div>
+                    <div class="section-content">
+                        <div class="form-group">
+                            <label for="bio">بایوگرافی (حداکثر 500 کاراکتر)</label>
+                            <textarea id="bio" name="bio" maxlength="500"></textarea>
+                            <div id="char-count">0/500</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بخش موقعیت -->
+                <div class="section" id="location">
+                    <div class="section-header">
+                        <span>لوکیشن</span>
+                        <span class="toggle-icon">+</span>
+                    </div>
+                    <div class="section-content">
+                        <div class="map-container">
+                            نقشه آفلاین گوگل (در اینجا نقشه شبیه سازی شده)
+                            <p>برای شبیه سازی: روی نقشه کلیک کنید تا آدرس انتخاب شود</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">آدرس</label>
+                            <input type="text" id="address" name="address">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- چک باکس تائید اطلاعات -->
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="confirm-info" name="confirm-info" required>
+                        <label for="confirm-info">اطلاعات وارد شده صحیح است</label>
+                    </div>
+                </div>
+
+                <!-- دکمه ثبت اطلاعات -->
+                <button type="submit" class="btn">ثبت اطلاعات</button>
+            </form>
+        </div>
+
+        <!-- بخش دیوار -->
+        <div id="wall-tab" class="tab-content">
+            <form id="wall-form">
+                <!-- اطلاعات قبلی (فقط نمایشی) -->
+                <div id="display-info">
+                    <!-- اطلاعات از localStorage بارگذاری و نمایش داده می شود -->
+                </div>
+
+                <!-- تخصص شما -->
+                <div class="form-group">
+                    <label for="expertise">تخصص شما</label>
+                    <select id="expertise" name="expertise">
+                        <option value="measurement">اندازه گیری</option>
+                    </select>
+                </div>
+
+                <!-- سال های تجربه -->
+                <div class="form-group">
+                    <label for="experience">سال های تجربه</label>
+                    <input type="number" id="experience" name="experience" min="0">
+                </div>
+
+                <!-- تجهیزات همراه -->
+                <div class="form-group">
+                    <label>تجهیزات همراه</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="tape-measure" name="equipment" value="متر نواری">
+                            <label for="tape-measure">متر نواری</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="laser-measure" name="equipment" value="متر لیزری">
+                            <label for="laser-measure">متر لیزری</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="hand-level" name="equipment" value="تراز دستی">
+                            <label for="hand-level">تراز دستی</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="laser-level" name="equipment" value="تراز لیزری">
+                            <label for="laser-level">تراز لیزری</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="ruler-square" name="equipment" value="خط کش / گونیا">
+                            <label for="ruler-square">خط کش / گونیا</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="notebook" name="equipment" value="دفترچه اندازه گیری">
+                            <label for="notebook">دفترچه اندازه گیری</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="pencil-marker" name="equipment" value="مداد / ماژیک">
+                            <label for="pencil-marker">مداد / ماژیک</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="tablet" name="equipment" value="تبلت">
+                            <label for="tablet">تبلت</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="camera" name="equipment" value="دوربین">
+                            <label for="camera">دوربین</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="flashlight" name="equipment" value="چراغ قوه">
+                            <label for="flashlight">چراغ قوه</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- محدوده خدمت و دسترسی -->
+                <div class="form-group">
+                    <label for="service-area">شهرهایی که میتوانم در آن خدمات ارائه بدهم</label>
+                    <textarea id="service-area" name="service-area"></textarea>
+                </div>
+
+                <!-- ساعت کاری -->
+                <div class="form-group">
+                    <label>ساعت کاری</label>
+                    <div class="work-hours">
+                        <div class="day-checkbox">
+                            <input type="checkbox" id="saturday" name="work-days" value="شنبه">
+                            <label for="saturday">شنبه</label>
+                        </div>
+                        <div class="day-checkbox">
+                            <input type="checkbox" id="sunday" name="work-days" value="یکشنبه">
+                            <label for="sunday">یکشنبه</label>
+                        </div>
+                        <div class="day-checkbox">
+                            <input type="checkbox" id="monday" name="work-days" value="دوشنبه">
+                            <label for="monday">دوشنبه</label>
+                        </div>
+                        <div class="day-checkbox">
+                            <input type="checkbox" id="tuesday" name="work-days" value="سه شنبه">
+                            <label for="tuesday">سه شنبه</label>
+                        </div>
+                        <div class="day-checkbox">
+                            <input type="checkbox" id="wednesday" name="work-days" value="چهارشنبه">
+                            <label for="wednesday">چهارشنبه</label>
+                        </div>
+                        <div class="day-checkbox">
+                            <input type="checkbox" id="thursday" name="work-days" value="پنجشنبه">
+                            <label for="thursday">پنجشنبه</label>
+                        </div>
+                        <div class="day-checkbox">
+                            <input type="checkbox" id="friday" name="work-days" value="جمعه">
+                            <label for="friday">جمعه</label>
+                        </div>
+                    </div>
+                    <div class="time-inputs">
+                        <div class="form-group">
+                            <label for="start-time">ساعت شروع</label>
+                            <input type="time" id="start-time" name="start-time">
+                        </div>
+                        <div class="form-group">
+                            <label for="end-time">ساعت پایان</label>
+                            <input type="time" id="end-time" name="end-time">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- نمونه کارها -->
+                <div class="form-group">
+                    <label for="portfolio">نمونه کارها</label>
+                    <input type="file" id="portfolio" name="portfolio" multiple>
+                </div>
+
+                <!-- مجوزها -->
+                <div class="form-group">
+                    <label for="licenses">مجوزها</label>
+                    <input type="file" id="licenses" name="licenses" multiple>
+                </div>
+
+                <!-- لینک شبکه اجتماعی -->
+                <div class="form-group">
+                    <label for="social-media">لینک شبکه اجتماعی</label>
+                    <input type="text" id="social-media" name="social-media">
+                </div>
+
+                <!-- مالی و قیمت گذاری -->
+                <div class="form-group">
+                    <label for="rate">نرخ اندازه گیری (تومان)</label>
+                    <input type="number" id="rate" name="rate" min="0">
+                </div>
+
+                <!-- دکمه ثبت اطلاعات -->
+                <button type="submit" class="btn">ثبت اطلاعات</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- نوتیفیکیشن -->
+    <div class="notification" id="notification">
+        پس از تائید اپراتور، در سایت قرار خواهد گرفت
+    </div>
+
+    <script>
+        // مدیریت حالت تاریک/روشن
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        // بررسی وضعیت ذخیره شده حالت تاریک
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            body.classList.add('dark-mode');
+            themeToggle.checked = true;
+        }
+
+        themeToggle.addEventListener('change', function() {
+            if (this.checked) {
+                body.classList.add('dark-mode');
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                body.classList.remove('dark-mode');
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        });
+
+        // مدیریت تب‌ها
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const targetTab = tab.getAttribute('data-tab');
+                
+                // حذف کلاس active از همه تب‌ها و محتواها
+                tabs.forEach(t => t.classList.remove('active'));
+                tabContents.forEach(tc => tc.classList.remove('active'));
+                
+                // اضافه کردن کلاس active به تب و محتوای انتخاب شده
+                tab.classList.add('active');
+                document.getElementById(`${targetTab}-tab`).classList.add('active');
+                
+                // اگر تب دیوار فعال شد، اطلاعات را بارگذاری کن
+                if (targetTab === 'wall') {
+                    loadEmployeeDataForWall();
+                }
+            });
+        });
+
+        // مدیریت بخش‌های قابل گسترش
+        const sectionHeaders = document.querySelectorAll('.section-header');
+        
+        sectionHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const section = header.parentElement;
+                section.classList.toggle('expanded');
+                
+                const icon = header.querySelector('.toggle-icon');
+                icon.textContent = section.classList.contains('expanded') ? '-' : '+';
+            });
+        });
+
+        // شمارنده کاراکتر برای بایوگرافی
+        const bioTextarea = document.getElementById('bio');
+        const charCount = document.getElementById('char-count');
+        
+        bioTextarea.addEventListener('input', () => {
+            const count = bioTextarea.value.length;
+            charCount.textContent = `${count}/500`;
+        });
+
+        // شبیه سازی نقشه
+        const mapContainer = document.querySelector('.map-container');
+        const addressInput = document.getElementById('address');
+        
+        mapContainer.addEventListener('click', () => {
+            addressInput.value = 'آدرس انتخاب شده از نقشه';
+        });
+
+        // ذخیره اطلاعات فرم همکار
+        const employeeForm = document.getElementById('employee-form');
+        
+        employeeForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // جمع آوری داده‌های فرم
+            const formData = new FormData(this);
+            const data = {};
+            
+            for (let [key, value] of formData.entries()) {
+                if (key === 'activity') {
+                    if (!data[key]) data[key] = [];
+                    data[key].push(value);
+                } else {
+                    data[key] = value;
+                }
+            }
+            
+            // ذخیره در localStorage
+            localStorage.setItem('employeeData', JSON.stringify(data));
+            
+            // نمایش نوتیفیکیشن
+            showNotification();
+            
+            // رفتن به تب دیوار
+            document.querySelector('.tab[data-tab="wall"]').click();
+        });
+
+        // بارگذاری اطلاعات همکار در بخش دیوار
+        function loadEmployeeDataForWall() {
+            const displayInfo = document.getElementById('display-info');
+            const savedData = localStorage.getItem('employeeData');
+            
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                
+                let html = '<div class="section"><div class="section-header">اطلاعات ثبت شده</div><div class="section-content">';
+                
+                html += `<p><strong>اسم و فامیل:</strong> ${data.fullname || ''}</p>`;
+                html += `<p><strong>نام برند:</strong> ${data.brand || ''}</p>`;
+                html += `<p><strong>ایمیل:</strong> ${data.email || ''}</p>`;
+                
+                if (data.activity && data.activity.length > 0) {
+                    html += `<p><strong>حوزه فعالیت:</strong> ${data.activity.join(', ')}</p>`;
+                }
+                
+                html += `<p><strong>بایوگرافی:</strong> ${data.bio || ''}</p>`;
+                html += `<p><strong>آدرس:</strong> ${data.address || ''}</p>`;
+                
+                html += '</div></div>';
+                
+                displayInfo.innerHTML = html;
+            } else {
+                displayInfo.innerHTML = '<p>هیچ اطلاعاتی ثبت نشده است. لطفا ابتدا اطلاعات خود را در بخش "ورود همکار" ثبت کنید.</p>';
+            }
+        }
+
+        // ذخیره اطلاعات فرم دیوار
+        const wallForm = document.getElementById('wall-form');
+        
+        wallForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // جمع آوری داده‌های فرم
+            const formData = new FormData(this);
+            const data = {};
+            
+            for (let [key, value] of formData.entries()) {
+                if (key === 'equipment' || key === 'work-days') {
+                    if (!data[key]) data[key] = [];
+                    data[key].push(value);
+                } else {
+                    data[key] = value;
+                }
+            }
+            
+            // ذخیره در localStorage
+            localStorage.setItem('wallData', JSON.stringify(data));
+            
+            // نمایش نوتیفیکیشن
+            showNotification();
+        });
+
+        // نمایش نوتیفیکیشن
+        function showNotification() {
+            const notification = document.getElementById('notification');
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 5000);
+        }
+
+        // بارگذاری اولیه اطلاعات در صورت وجود
+        document.addEventListener('DOMContentLoaded', () => {
+            // بارگذاری اطلاعات همکار در صورت وجود
+            if (localStorage.getItem('employeeData')) {
+                const data = JSON.parse(localStorage.getItem('employeeData'));
+                
+                // پر کردن فرم با داده‌های ذخیره شده
+                if (data.fullname) document.getElementById('fullname').value = data.fullname;
+                if (data.brand) document.getElementById('brand').value = data.brand;
+                if (data.email) document.getElementById('email').value = data.email;
+                if (data.bio) {
+                    document.getElementById('bio').value = data.bio;
+                    document.getElementById('char-count').textContent = `${data.bio.length}/500`;
+                }
+                if (data.address) document.getElementById('address').value = data.address;
+                
+                // چک باکس‌های حوزه فعالیت
+                if (data.activity) {
+                    data.activity.forEach(activity => {
+                        const checkbox = document.querySelector(`input[value="${activity}"]`);
+                        if (checkbox) checkbox.checked = true;
+                    });
+                }
+            }
+            
+            // بارگذاری اطلاعات دیوار در صورت وجود
+            if (localStorage.getItem('wallData')) {
+                const data = JSON.parse(localStorage.getItem('wallData'));
+                
+                // پر کردن فرم با داده‌های ذخیره شده
+                if (data.expertise) document.getElementById('expertise').value = data.expertise;
+                if (data.experience) document.getElementById('experience').value = data.experience;
+                if (data['service-area']) document.getElementById('service-area').value = data['service-area'];
+                if (data['start-time']) document.getElementById('start-time').value = data['start-time'];
+                if (data['end-time']) document.getElementById('end-time').value = data['end-time'];
+                if (data['social-media']) document.getElementById('social-media').value = data['social-media'];
+                if (data.rate) document.getElementById('rate').value = data.rate;
+                
+                // چک باکس‌های تجهیزات
+                if (data.equipment) {
+                    data.equipment.forEach(equipment => {
+                        const checkbox = document.querySelector(`input[value="${equipment}"]`);
+                        if (checkbox) checkbox.checked = true;
+                    });
+                }
+                
+                // چک باکس‌های روزهای کاری
+                if (data['work-days']) {
+                    data['work-days'].forEach(day => {
+                        const checkbox = document.querySelector(`input[value="${day}"]`);
+                        if (checkbox) checkbox.checked = true;
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+</html>

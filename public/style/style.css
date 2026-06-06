@@ -1,0 +1,602 @@
+    .packages-section {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .packages-title {
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .packages-subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 20px;
+            font-size: 0.75rem;
+        }
+
+        
+        /* گرید جمع و جور */
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 12px;
+                padding: 50px;
+        }
+        
+        /* کارت کوچک */
+        .package-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+        
+        .package-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        /* نوار رنگی باریک */
+        .package-color-bar {
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+        
+        .package-card.popular .package-color-bar {
+            background: linear-gradient(90deg, #f093fb, #f5576c);
+        }
+        
+        /* محتوای فشرده */
+        .package-content {
+            padding: 14px 12px;
+        }
+        
+        .package-icon {
+            font-size: 28px;
+            color: #667eea;
+            margin-bottom: 6px;
+        }
+        
+     
+        
+        .package-name {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .package-price {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #667eea;
+            margin: 8px 0;
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 3px;
+            flex-wrap: wrap;
+        }
+        
+        .package-price small {
+            font-size: 0.65rem;
+            font-weight: 500;
+            color: #95a5a6;
+        }
+   
+        
+        /* تعداد باقیمانده - کوچک */
+        .package-stock {
+            background: #f8f9fa;
+            padding: 4px 8px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin: 6px 0 10px;
+            font-size: 0.7rem;
+            color: #2c3e50;
+        }
+        
+        .package-stock i {
+            font-size: 0.65rem;
+            color: #27ae60;
+        }
+
+        /* دکمه کوچک */
+        .package-button {
+            display: inline-block;
+            width: 100%;
+            padding: 7px 10px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            text-align: center;
+        }
+        
+        .package-button:hover {
+            background: #5a67d8;
+        }
+        
+    
+        
+        .button-disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+        }
+        
+        .button-disabled:hover {
+            background: #bdc3c7;
+        }
+        
+
+        
+        /* ریسپانسیو */
+        @media (max-width: 600px) {
+            body {
+                padding: 15px 10px;
+            }
+            
+            .packages-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 10px;
+            }
+            
+            .package-content {
+                padding: 10px 8px;
+            }
+            
+            .package-icon {
+                font-size: 22px;
+            }
+            
+            .package-name {
+                font-size: 0.85rem;
+            }
+            
+            .package-price {
+                font-size: 1rem;
+            }
+            
+            .package-stock {
+                font-size: 0.6rem;
+                padding: 3px 6px;
+            }
+            
+            .package-button {
+                font-size: 0.65rem;
+                padding: 5px 8px;
+            }
+        }
+        
+        /* انیمیشن ساده */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(5px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .package-card {
+            animation: fadeIn 0.25s ease forwards;
+            opacity: 0;
+        }
+        
+        .package-card:nth-child(1) { animation-delay: 0.05s; }
+        .package-card:nth-child(2) { animation-delay: 0.1s; }
+        .package-card:nth-child(3) { animation-delay: 0.15s; }
+        .package-card:nth-child(4) { animation-delay: 0.2s; }
+
+        /* end */
+
+
+        /* home */
+ 
+
+        .btn-login {
+            background-color: #5b65e1;
+            color: #fff;
+            border-radius: 8px;
+            padding: 6px 16px;
+        }
+
+        .hero-box {
+            background: url('style/assets/media/new/map_world.png') no-repeat center;
+            /* background-position-x: 320px;
+            background-position-y: 185px; */
+            background-color: #5b65e1;
+            border-radius: 20px;
+            color: white;
+            padding: 2rem;
+            padding-left: 100px;
+        }
+
+        .hero-box h1 {
+            font-weight: bold;
+        }
+
+        .btn-orange {
+            background-color: #f38819;
+            color: white;
+            border-radius: 8px;
+            font-size: 14px;
+            padding: 5px 12px;
+        }
+
+        .service-card {
+            background-color: #5b65e1;
+            border-radius: 16px;
+            color: white;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            transition: transform 0.3s;
+            height: 100%;
+        }
+
+        .service-icon {
+            font-size: 2rem;
+            background-color: #00bfcb;
+            color: white;
+            border-radius: 10px;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+ 
+
+        .cards-row {
+            background-color: #f3f3f4;
+        }
+
+        li.nav-item {
+            display: flex;
+            align-items: center;
+        }
+            
+/* استایل‌های ریسپانسیو حرفه‌ای برای کلاس imgMap بدون تغییر در HTML */
+.imgMap,
+#imgMap,
+img[id="imgMap"] {
+    max-width: 100%;
+    height: auto;
+    width: auto;
+    /* عرض اولیه رو نادیده میگیریم اما نسبت تصویر حفظ میشه */
+    
+    /* ===== استایل‌های خاص اضافه شده ===== */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.15));
+    cursor: pointer;
+}
+
+/* افکت هوشمند hover با زوم ملایم */
+#imgMap:hover,
+.imgMap:hover {
+    transform: scale(1.03) translateY(-3px);
+    filter: drop-shadow(0 12px 20px rgba(91, 101, 225, 0.3));
+}
+
+/* ===== انیمیشن شناور ملایم (اختیاری - خیلی خاص) ===== */
+@keyframes gentleFloat {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+/* فعال کردن انیمیشن شناور برای نقشه (می‌تونید کامنت کنید اگر نمیخواید) */
+#imgMap {
+    animation: gentleFloat 3s ease-in-out infinite;
+}
+
+/* تنظیمات مخصوص موبایل برای کل باکس hero-box */
+@media (max-width: 768px) {
+    .hero-box {
+        padding: 1.5rem !important;
+        /* ریسپانسیوتر کردن پدینگ */
+        text-align: center;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .hero-box .d-flex {
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center;
+    }
+
+    .hero-box .me-5 {
+        margin-right: 0 !important;
+        margin-top: 1rem;
+    }
+
+    #imgMap,
+    .imgMap {
+        max-width: 70%;
+        /* در موبایل تصویر کوچک‌تر و خوش‌فرم */
+        margin-bottom: 1rem;
+    }
+    
+    /* کاهش افکت hover در موبایل برای تجربه بهتر لمس */
+    #imgMap:hover,
+    .imgMap:hover {
+        transform: scale(1.01) translateY(-2px);
+    }
+    
+    /* کاهش شدت انیمیشن در موبایل */
+    #imgMap {
+        animation: gentleFloat 2.5s ease-in-out infinite;
+    }
+    
+    @keyframes gentleFloat {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-3px); }
+    }
+
+    .hero-box .text-start {
+        text-align: center !important;
+    }
+}
+
+/* تنظیمات ویژه برای تبلت */
+@media (min-width: 769px) and (max-width: 1024px) {
+    #imgMap,
+    .imgMap {
+        max-width: 85%;
+    }
+    
+    .hero-box {
+        padding: 2rem;
+    }
+}
+/* نسخه خیلی کلفت */
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%231a2374' stroke-linecap='round' stroke-miterlimit='10' stroke-width='3' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+.navbar-toggler {
+    border: 2px solid #2d39a0 !important;
+}
+/* تنظیمات برای صفحه‌های خیلی بزرگ (4K) */
+@media (min-width: 1920px) {
+    #imgMap,
+    .imgMap {
+        max-width: 90%;
+    }
+}
+
+/* ============================================ */
+/* === استایل‌های ریسپانسیو اضافه شده جدید === */
+/* ============================================ */
+
+/* ریسپانسیو برای کل صفحه - سایز موبایل */
+@media (max-width: 576px) {
+    /* نوار منو */
+    .responsive-navbar .container {
+        flex-wrap: wrap;
+    }
+    
+    /* لوگو */
+    .responsive-navbar a img {
+        width: 0px ;
+    }
+    
+    /* دکمه ورود */
+    .btn-login {
+        padding: 4px 12px;
+        font-size: 12px;
+    }
+    
+    /* hero section */
+    .responsive-hero {
+        padding: 1rem !important;
+    }
+    
+    .responsive-hero h1 {
+        font-size: 1.5rem !important;
+    }
+    
+    .responsive-hero h3 {
+        font-size: 1rem !important;
+    }
+    
+    .responsive-hero p {
+        font-size: 12px;
+    }
+    
+    /* تصویر نقشه */
+    .responsive-map {
+        max-width: 150px !important;
+    }
+    
+    /* کارت‌های اول (ثبت فاکتور و بانک اطلاعات) */
+    .responsive-card .card-body img {
+        width: 80px !important;
+    }
+    
+    .responsive-card .card-title h5 {
+        font-size: 1rem;
+    }
+    
+    .responsive-card .card-title p {
+        font-size: 12px;
+    }
+    
+    /* سرویس کارت‌ها */
+    .responsive-service-card {
+        padding: 1rem 0.5rem !important;
+    }
+    
+    .responsive-service-card h5 {
+        font-size: 12px !important;
+    }
+    
+    .responsive-service-card img {
+        width: 35px !important;
+    }
+    
+    .responsive-service-card .btn-orange {
+        font-size: 9px !important;
+        padding: 3px 8px !important;
+    }
+    
+    /* فوتر */
+    footer {
+        font-size: 11px;
+        padding: 0.75rem;
+    }
+}
+
+/* سایز تبلت */
+@media (min-width: 577px) and (max-width: 768px) {
+    .responsive-hero {
+        padding: 1.5rem !important;
+    }
+    
+    .responsive-map {
+        max-width: 180px !important;
+    }
+    
+    .responsive-card .card-body img {
+        width: 110px !important;
+    }
+    
+    .responsive-service-card {
+        padding: 1.2rem 0.8rem !important;
+    }
+    
+    .responsive-service-card h5 {
+        font-size: 14px !important;
+    }
+    
+    .responsive-service-card img {
+        width: 42px !important;
+    }
+}
+
+/* سایز تبلت بزرگ */
+@media (min-width: 769px) and (max-width: 992px) {
+    .responsive-map {
+        max-width: 200px !important;
+    }
+    
+    .responsive-service-card {
+        padding: 1.3rem 0.8rem !important;
+    }
+}
+
+/* سایز دسکتاپ کوچک */
+@media (min-width: 993px) and (max-width: 1200px) {
+    .hero-box {
+        padding-left: 60px !important;
+    }
+}
+
+/* صفحه‌های خیلی بزرگ (4K) */
+@media (min-width: 1920px) {
+    .container {
+        max-width: 1600px !important;
+    }
+    
+    .hero-box h1 {
+        font-size: 3rem !important;
+    }
+    
+    .responsive-map {
+        max-width: 300px !important;
+    }
+    
+    .service-card {
+        padding: 2rem 1.5rem !important;
+    }
+}
+
+/* حالت افقی موبایل */
+@media (max-width: 768px) and (orientation: landscape) {
+    .responsive-hero {
+        padding: 0.8rem !important;
+    }
+    
+    .responsive-map {
+        max-width: 120px !important;
+    }
+    
+    .responsive-service-card {
+        padding: 0.6rem 0.4rem !important;
+    }
+    
+    .responsive-service-card h5 {
+        font-size: 11px !important;
+    }
+}
+
+/* بهبود نمایش منو در موبایل */
+@media (max-width: 991px) {
+    .navbar-collapse {
+        max-height: 80vh;
+        overflow-y: auto;
+        margin-top: 1rem;
+    }
+    
+    .navbar-nav .nav-link {
+        padding: 8px 0 !important;
+    }
+}
+
+/* بهبود فاصله‌ها در کل صفحه */
+@media (max-width: 768px) {
+    .container {
+        padding-left: 15px !important;
+        padding-right: 15px !important;
+    }
+    
+    .my-5 {
+        margin-top: 1.5rem !important;
+        margin-bottom: 1.5rem !important;
+    }
+    
+    .pt-4 {
+        padding-top: 0.75rem !important;
+    }
+    
+    .p-4 {
+        padding: 0.75rem !important;
+    }
+}
+
+/* responsive card های اولیه */
+@media (max-width: 768px) {
+    .row .col-md-6 {
+        margin-bottom: 1rem !important;
+    }
+    
+    .card-body {
+        padding: 1rem !important;
+    }
+}
